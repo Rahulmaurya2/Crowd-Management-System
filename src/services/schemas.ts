@@ -130,3 +130,32 @@ export const entryExitResponseSchema = z.object({
   records: z.array(entryExitRecordSchema),
 });
 export type EntryExitResponse = z.infer<typeof entryExitResponseSchema>;
+
+export const socketAlertSchema = z.object({
+  ts: z.number(),
+  eventId: z.string(),
+  direction: z.string(),
+  personName: z.string().optional(),
+  severity: securityLevelSchema,
+  zoneName: z.string(),
+  zoneId: z.string().optional(),
+  siteName: z.string().optional(),
+  siteId: z.string().optional(),
+});
+export type SocketAlertPayload = z.infer<typeof socketAlertSchema>;
+
+export const socketLiveOccupancySchema = z.object({
+  ts: z.number(),
+  siteId: z.string(),
+  siteOccupancy: z.number(),
+  zoneId: z.string().optional(),
+  zoneOccupancy: z.number().optional(),
+  genderCount: z
+    .object({
+      male: z.number(),
+      female: z.number(),
+    })
+    .optional(),
+});
+export type SocketLiveOccupancyPayload = z.infer<typeof socketLiveOccupancySchema>;
+

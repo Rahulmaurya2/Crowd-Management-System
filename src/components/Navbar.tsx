@@ -2,9 +2,9 @@ import { useEffect } from 'react';
 import { Bell, ChevronDown, MapPin } from 'lucide-react';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { setSelectedSiteId } from '@/features/dashboard/dashboardSlice';
+import { ConnectionStatus } from '@/features/realtime/ConnectionStatus';
 import { setAlertsDrawerOpen } from '@/features/realtime/realtimeSlice';
 import { useGetSitesQuery } from '@/services/sitesApi';
-import { cn } from '@/lib/utils';
 
 function getInitials(name?: string, email?: string): string {
   const source = (name || email || 'U').trim();
@@ -15,23 +15,10 @@ function getInitials(name?: string, email?: string): string {
   return source.slice(0, 2).toUpperCase();
 }
 
-const statusDotClass = {
-  connected: 'bg-emerald-500',
-  reconnecting: 'bg-amber-500 animate-pulse',
-  offline: 'bg-slate-400',
-} as const;
-
-const statusLabel = {
-  connected: 'Live',
-  reconnecting: 'Reconnecting',
-  offline: 'Offline',
-} as const;
-
 export function Navbar() {
   const dispatch = useAppDispatch();
   const selectedSiteId = useAppSelector((state) => state.dashboard.selectedSiteId);
   const user = useAppSelector((state) => state.auth.user);
-  const connectionStatus = useAppSelector((state) => state.realtime.connectionStatus);
   const unreadAlerts = useAppSelector(
     (state) => state.realtime.alerts.filter((alert) => !alert.read).length,
   );
@@ -83,18 +70,7 @@ export function Navbar() {
       </div>
 
       <div className="flex items-center gap-4">
-        <div
-          role="status"
-          aria-live="polite"
-          title={`Real-time stream: ${statusLabel[connectionStatus]}`}
-          className="flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-600"
-        >
-          <span
-            aria-hidden="true"
-            className={cn('h-2 w-2 rounded-full', statusDotClass[connectionStatus])}
-          />
-          <span>{statusLabel[connectionStatus]}</span>
-        </div>
+        <ConnectionStatus />
 
         <button
           type="button"

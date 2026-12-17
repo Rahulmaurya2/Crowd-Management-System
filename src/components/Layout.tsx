@@ -2,9 +2,13 @@ import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { Navbar } from '@/components/Navbar';
 import { Sidebar } from '@/components/Sidebar';
+import { AlertsDrawer } from '@/features/realtime/AlertsDrawer';
+import { AlertToasts } from '@/features/realtime/AlertToasts';
+import { useSocketLifecycle } from '@/features/realtime/useSocketLifecycle';
 
 export function Layout() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  useSocketLifecycle();
 
   return (
     <div className="flex h-screen w-full overflow-hidden bg-canvas">
@@ -20,6 +24,8 @@ export function Layout() {
           </div>
         </main>
       </div>
+      <AlertsDrawer />
+      <AlertToasts />
     </div>
   );
 }
