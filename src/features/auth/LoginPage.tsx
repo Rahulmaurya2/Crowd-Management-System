@@ -69,50 +69,14 @@ export function LoginPage() {
 
   return (
     <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[#1b2226] px-6 py-10">
-      {/* Desaturated architectural office corridor backdrop matching Figma */}
-      <svg
+      <img
+        src="/images/login-bg.jpg"
+        alt=""
         aria-hidden="true"
-        viewBox="0 0 1440 900"
-        preserveAspectRatio="xMidYMid slice"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
-      >
-        <defs>
-          <linearGradient id="office-floor" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#334155" />
-            <stop offset="50%" stopColor="#1e293b" />
-            <stop offset="100%" stopColor="#0f172a" />
-          </linearGradient>
-          <linearGradient id="office-ceiling" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#475569" />
-            <stop offset="100%" stopColor="#1e293b" />
-          </linearGradient>
-        </defs>
-        <rect width="1440" height="900" fill="url(#office-floor)" />
-        <polygon points="0,0 1440,0 1080,330 360,330" fill="url(#office-ceiling)" opacity="0.7" />
-        <polygon points="0,0 360,330 360,610 0,900" fill="#1e293b" opacity="0.75" />
-        <polygon points="1440,0 1080,330 1080,610 1440,900" fill="#1e293b" opacity="0.75" />
-        <rect x="440" y="345" width="560" height="240" fill="#334155" opacity="0.45" />
-        <line x1="360" y1="330" x2="1080" y2="330" stroke="#64748b" strokeWidth="2" opacity="0.4" />
-        <line
-          x1="360"
-          y1="610"
-          x2="1080"
-          y2="610"
-          stroke="#64748b"
-          strokeWidth="2"
-          opacity="0.35"
-        />
-        <rect x="520" y="50" width="120" height="45" rx="4" fill="#cbd5e1" opacity="0.22" />
-        <rect x="800" y="50" width="120" height="45" rx="4" fill="#cbd5e1" opacity="0.22" />
-        <rect x="560" y="160" width="90" height="30" rx="3" fill="#cbd5e1" opacity="0.2" />
-        <rect x="790" y="160" width="90" height="30" rx="3" fill="#cbd5e1" opacity="0.2" />
-        <rect x="455" y="310" width="46" height="295" fill="#0d4a47" opacity="0.65" />
-      </svg>
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-950/70 via-slate-900/55 to-slate-950/75"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
       />
+
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-slate-950/55" />
 
       <main className="relative z-10 flex w-full max-w-5xl flex-col items-center justify-between gap-12 lg:flex-row">
         <section className="max-w-lg text-center lg:text-left">
