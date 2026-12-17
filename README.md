@@ -79,6 +79,11 @@ VITE_SOCKET_URL=https://hiring-dev.internal.kloudspot.com
 ## Folder Structure
 
 ```text
+public/
+  _redirects              # Netlify SPA fallback (/* /index.html 200)
+  favicon.svg             # Kloudspot brand favicon
+  images/
+    login-bg.jpg          # Login screen background image
 src/
   app/
     hooks.ts              # Pre-typed useAppDispatch and useAppSelector
