@@ -91,12 +91,12 @@ export function AlertsDrawer() {
         {selectedSite && (
           <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/70 px-5 py-2 text-xs">
             <span className="text-slate-500">Scope:</span>
-            <div className="inline-flex rounded-md border border-slate-200 bg-white p-0.5">
+            <div className="inline-flex shrink-0 rounded-md border border-slate-200 bg-white p-0.5">
               <button
                 type="button"
                 onClick={() => setFilterBySelectedSite(false)}
                 className={cn(
-                  'rounded px-2 py-0.5 font-medium transition-colors',
+                  'whitespace-nowrap rounded px-2 py-0.5 font-medium transition-colors',
                   !filterBySelectedSite ? 'bg-brand-500 text-white' : 'text-slate-600',
                 )}
               >
@@ -105,8 +105,9 @@ export function AlertsDrawer() {
               <button
                 type="button"
                 onClick={() => setFilterBySelectedSite(true)}
+                title={selectedSite.name}
                 className={cn(
-                  'rounded px-2 py-0.5 font-medium transition-colors',
+                  'max-w-[170px] truncate rounded px-2 py-0.5 font-medium transition-colors',
                   filterBySelectedSite ? 'bg-brand-500 text-white' : 'text-slate-600',
                 )}
               >

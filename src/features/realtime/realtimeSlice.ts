@@ -31,7 +31,7 @@ export interface RealtimeState {
 }
 
 const MAX_ALERTS = 50;
-const MAX_TOASTS = 3;
+const MAX_TOASTS = 2;
 
 const initialState: RealtimeState = {
   connectionStatus: 'offline',

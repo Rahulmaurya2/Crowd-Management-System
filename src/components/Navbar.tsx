@@ -48,6 +48,8 @@ export function Navbar() {
             aria-hidden="true"
           />
           <select
+            id="site-selector"
+            name="siteId"
             aria-label="Select site"
             value={selectedSiteId ?? ''}
             onChange={(e) => dispatch(setSelectedSiteId(e.target.value))}

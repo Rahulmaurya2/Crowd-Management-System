@@ -20,6 +20,8 @@ export function DateRangePicker({ value, onChange }: DateRangePickerProps) {
         aria-hidden="true"
       />
       <select
+        id="date-range-select"
+        name="dateRange"
         aria-label="Select date range"
         value={value}
         onChange={(e) => onChange(e.target.value as DateRangePreset)}

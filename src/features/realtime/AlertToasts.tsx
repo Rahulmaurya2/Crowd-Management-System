@@ -31,7 +31,7 @@ export function AlertToasts() {
     <div
       aria-live="polite"
       aria-label="Live alert notifications"
-      className="pointer-events-none fixed bottom-5 right-5 z-40 flex w-80 flex-col gap-2"
+      className="pointer-events-none fixed right-6 top-20 z-40 flex w-80 flex-col gap-2"
     >
       {toasts.map((toast) => {
         const dir = toast.direction.toLowerCase();

@@ -59,6 +59,8 @@ export function Pagination({
         <label className="flex items-center gap-1.5">
           <span>Rows:</span>
           <select
+            id="entries-page-size"
+            name="pageSize"
             aria-label="Rows per page"
             value={pageSize}
             onChange={(e) => onPageSizeChange(Number(e.target.value))}

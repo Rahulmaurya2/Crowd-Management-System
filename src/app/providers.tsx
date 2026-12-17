@@ -6,7 +6,7 @@ import { store } from '@/app/store';
 export function AppProviders() {
   return (
     <Provider store={store}>
-      <RouterProvider router={router} />
+      <RouterProvider router={router} future={{ v7_startTransition: true }} />
     </Provider>
   );
 }
