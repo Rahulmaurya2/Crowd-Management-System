@@ -11,8 +11,8 @@ interface BadgeProps {
 
 const badgeStyles: Record<BadgeVariant, string> = {
   high: 'bg-red-600 text-white',
-  medium: 'bg-amber-500 text-white',
-  low: 'bg-emerald-500 text-white',
+  medium: 'bg-amber-600 text-white',
+  low: 'bg-emerald-600 text-white',
   neutral: 'bg-slate-100 text-slate-700 border border-slate-200',
   teal: 'bg-brand-50 text-brand-700 border border-brand-200',
 };

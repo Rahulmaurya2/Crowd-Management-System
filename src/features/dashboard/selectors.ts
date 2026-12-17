@@ -1,11 +1,7 @@
 import { createSelector } from '@reduxjs/toolkit';
 import type { RootState } from '@/app/store';
 import { formatDwellCard, formatHourTick } from '@/lib/formatters';
-import type {
-  DemographicsResponse,
-  OccupancyResponse,
-  Site,
-} from '@/services/schemas';
+import type { DemographicsResponse, OccupancyResponse, Site } from '@/services/schemas';
 
 export type ComparisonDirection = 'up' | 'down' | 'flat';
 

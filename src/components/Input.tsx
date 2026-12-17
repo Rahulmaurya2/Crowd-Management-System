@@ -21,7 +21,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       <div
         className={cn(
           'relative rounded-md border bg-white transition-colors focus-within:border-brand-500 focus-within:ring-1 focus-within:ring-brand-500',
-          error ? 'border-red-500 focus-within:border-red-500 focus-within:ring-red-500' : 'border-slate-200',
+          error
+            ? 'border-red-500 focus-within:border-red-500 focus-within:ring-red-500'
+            : 'border-slate-200',
         )}
       >
         <label

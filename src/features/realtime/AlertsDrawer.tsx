@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Bell, MapPin, X } from 'lucide-react';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { Badge } from '@/components/Badge';
@@ -11,7 +11,11 @@ import { useGetSitesQuery } from '@/services/sitesApi';
 
 function formatAlertHeadline(alert: AlertItem): string {
   const dir = alert.direction.toLowerCase();
-  const verb = dir.includes('exit') ? 'Exited' : dir.includes('entry') || dir.includes('enter') ? 'Entered' : alert.direction;
+  const verb = dir.includes('exit')
+    ? 'Exited'
+    : dir.includes('entry') || dir.includes('enter')
+      ? 'Entered'
+      : alert.direction;
   if (alert.personName) {
     return `${alert.personName} ${verb}`;
   }
@@ -25,9 +29,11 @@ export function AlertsDrawer() {
   const { data: sites } = useGetSitesQuery();
   const selectedSite = useAppSelector((state) => selectSelectedSite(state, sites));
   const [filterBySelectedSite, setFilterBySelectedSite] = useState(false);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!isOpen) return;
+    closeBtnRef.current?.focus();
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         dispatch(setAlertsDrawerOpen(false));
@@ -72,6 +78,7 @@ export function AlertsDrawer() {
             )}
           </div>
           <button
+            ref={closeBtnRef}
             type="button"
             onClick={() => dispatch(setAlertsDrawerOpen(false))}
             aria-label="Close alerts drawer"

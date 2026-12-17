@@ -42,15 +42,18 @@ export function DashboardPage() {
   const timeZone = selectedSite?.timezone ?? 'UTC';
 
   const currentWindow = useMemo(() => getDateRangeUtc(preset, timeZone), [preset, timeZone]);
-  const previousWindow = useMemo(
-    () => getPreviousComparisonWindow(currentWindow),
-    [currentWindow],
-  );
+  const previousWindow = useMemo(() => getPreviousComparisonWindow(currentWindow), [currentWindow]);
 
   const skipAnalytics = !siteId;
 
-  const currentArgs = { siteId, ...currentWindow };
-  const previousArgs = { siteId, ...previousWindow };
+  const currentArgs = useMemo(
+    () => ({ siteId, fromUtc: currentWindow.fromUtc, toUtc: currentWindow.toUtc }),
+    [siteId, currentWindow.fromUtc, currentWindow.toUtc],
+  );
+  const previousArgs = useMemo(
+    () => ({ siteId, fromUtc: previousWindow.fromUtc, toUtc: previousWindow.toUtc }),
+    [siteId, previousWindow.fromUtc, previousWindow.toUtc],
+  );
 
   // Parallel analytics queries for current period + previous-day baseline
   const footfallQuery = useGetFootfallQuery(currentArgs, { skip: skipAnalytics });

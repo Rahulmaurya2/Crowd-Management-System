@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import {
   Area,
   AreaChart,
@@ -104,7 +105,7 @@ function DemographicsPieTooltip({
   );
 }
 
-export function DemographicsChart({
+export const DemographicsChart = memo(function DemographicsChart({
   summary,
   isLoading,
   isError,
@@ -281,4 +282,4 @@ export function DemographicsChart({
       </Card>
     </div>
   );
-}
+});

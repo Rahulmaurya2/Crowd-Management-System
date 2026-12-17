@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import {
   Area,
   AreaChart,
@@ -75,7 +76,7 @@ function LivePillLabel({ viewBox }: { viewBox?: { x?: number; y?: number } }) {
   );
 }
 
-export function OccupancyChart({
+export const OccupancyChart = memo(function OccupancyChart({
   data,
   isLoading,
   isError,
@@ -171,4 +172,4 @@ export function OccupancyChart({
       )}
     </Card>
   );
-}
+});

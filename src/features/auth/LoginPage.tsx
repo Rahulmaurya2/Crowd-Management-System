@@ -93,7 +93,15 @@ export function LoginPage() {
         <polygon points="1440,0 1080,330 1080,610 1440,900" fill="#1e293b" opacity="0.75" />
         <rect x="440" y="345" width="560" height="240" fill="#334155" opacity="0.45" />
         <line x1="360" y1="330" x2="1080" y2="330" stroke="#64748b" strokeWidth="2" opacity="0.4" />
-        <line x1="360" y1="610" x2="1080" y2="610" stroke="#64748b" strokeWidth="2" opacity="0.35" />
+        <line
+          x1="360"
+          y1="610"
+          x2="1080"
+          y2="610"
+          stroke="#64748b"
+          strokeWidth="2"
+          opacity="0.35"
+        />
         <rect x="520" y="50" width="120" height="45" rx="4" fill="#cbd5e1" opacity="0.22" />
         <rect x="800" y="50" width="120" height="45" rx="4" fill="#cbd5e1" opacity="0.22" />
         <rect x="560" y="160" width="90" height="30" rx="3" fill="#cbd5e1" opacity="0.2" />

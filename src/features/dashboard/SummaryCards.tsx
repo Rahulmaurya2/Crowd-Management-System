@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Minus, TrendingDown, TrendingUp } from 'lucide-react';
 import { Card } from '@/components/Card';
 import { ErrorState } from '@/components/ErrorState';
@@ -84,9 +85,7 @@ function MetricCard({
               {comparison.direction === 'down' && (
                 <TrendingDown className="h-4 w-4" aria-hidden="true" />
               )}
-              {comparison.direction === 'flat' && (
-                <Minus className="h-4 w-4" aria-hidden="true" />
-              )}
+              {comparison.direction === 'flat' && <Minus className="h-4 w-4" aria-hidden="true" />}
             </span>
             <span className="text-slate-500">{comparison.label}</span>
           </>
@@ -129,7 +128,7 @@ const footfallTitles: Record<DateRangePreset, string> = {
   last7days: '7-Day Footfall',
 };
 
-export function SummaryCards({
+export const SummaryCards = memo(function SummaryCards({
   preset,
   liveOccupancy,
   isLiveSocket,
@@ -185,4 +184,4 @@ export function SummaryCards({
       />
     </Card>
   );
-}
+});

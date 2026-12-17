@@ -33,7 +33,10 @@ function extractSafeServerMessage(data: unknown): string | null {
 /**
  * Normalizes RTK Query / Zod / network errors into safe, user-facing messages.
  */
-export function normalizeApiError(error: unknown, fallback = 'Something went wrong. Please try again.'): string {
+export function normalizeApiError(
+  error: unknown,
+  fallback = 'Something went wrong. Please try again.',
+): string {
   if (error instanceof ZodError) {
     return 'Received an unexpected response format from the server.';
   }
@@ -52,7 +55,10 @@ export function normalizeApiError(error: unknown, fallback = 'Something went wro
       return extractSafeServerMessage(error.data) ?? 'Invalid credentials or expired session.';
     }
     if (error.status === 403) {
-      return extractSafeServerMessage(error.data) ?? 'You do not have permission to access this resource.';
+      return (
+        extractSafeServerMessage(error.data) ??
+        'You do not have permission to access this resource.'
+      );
     }
     if (error.status === 404) {
       return extractSafeServerMessage(error.data) ?? 'Requested resource was not found.';

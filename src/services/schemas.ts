@@ -158,4 +158,3 @@ export const socketLiveOccupancySchema = z.object({
     .optional(),
 });
 export type SocketLiveOccupancyPayload = z.infer<typeof socketLiveOccupancySchema>;
-
